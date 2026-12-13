@@ -1455,10 +1455,10 @@ async function listImage() {
 }
 // ---------- start screen ----------
 fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'flex') { const k = idx; render(); go(k); } } }).catch(() => {});
-const SITE = 'https://minorleaguewrapped.pages.dev/';
+const SITE = 'https://minorleaguewrapped.nickkuzia.workers.dev/';
 const linkFor = w => SITE + '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '');
 const open = w => { W = w; idx = 0; $('#start').style.display = 'none'; $('#deck').style.display = 'flex'; fit(); render();
-  try { if (/pages\.dev$/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
+  try { if (/workers\.dev$/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
 $('#link').onclick = async () => {
   const url = linkFor(W), text = `${W.name}'s Minor League Career Wrapped. Find yours too:`;
   try { if (navigator.share) { await navigator.share({title: 'Minor League Career Wrapped', text, url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
