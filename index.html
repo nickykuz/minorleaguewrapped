@@ -53,10 +53,10 @@ button{font:inherit;cursor:pointer}
 .csdl{margin-top:auto;align-self:center;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;background:var(--a);color:var(--bg);position:relative;z-index:5;min-height:40px}
 .err{color:#ffb4a8;margin-top:10px;font-size:14px}
 /* deck */
-#deck{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000}
-.dk{display:flex;flex-direction:column;align-items:center;gap:6px}
-#sw{position:relative;width:min(calc(100vw - 8px), calc((100vh - 150px) * 0.5625), 648px);aspect-ratio:405/720}
-@supports (height:100dvh){#sw{width:min(calc(100vw - 8px), calc((100dvh - 150px) * 0.5625), 648px)}}
+#deck{position:fixed;inset:0;display:none;background:#000}
+.dk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box}
+#area{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#sw{position:relative;flex:none}
 #stage{width:405px;height:720px;position:absolute;left:0;top:0;transform-origin:top left}
 #controls{display:flex;flex-direction:column;align-items:center;gap:2px}
 .dl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
@@ -154,10 +154,9 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 </section>
 
 <section id="deck" aria-label="Your Wrapped">
-  <button class="close" id="close" aria-label="Back to search">×</button>
   <div class="dk">
     <button class="linkbtn" id="link" type="button">🔗 Send this Wrapped</button>
-    <div id="sw"><div id="stage"></div></div>
+    <div id="area"><div id="sw"><div id="stage"></div></div></div>
     <div id="controls"></div>
   </div>
 </section>
@@ -526,6 +525,7 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
 
     // 4. Box scores: active roster days, teammates (position players)
     const games = [...sched.values()]; let done = 0;
+    const posCount = {};
     const mates = new Map(), allMates = new Map(), myDays = new Set(), rosterGames = [];
     await pool(games, 10, async g => {
       const bx = await getJSON(`${API}/game/${g.pk}/boxscore?fields=teams,home,away,team,name,players,person,id,fullName,status,code,position,abbreviation`);
@@ -534,6 +534,7 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
       for (const side of ['home', 'away']) {
         const pl = bx.teams[side].players || {}; const me = pl['ID' + id];
         if (!me || me.status?.code !== 'A') continue;
+        { const ab = me.position?.abbreviation; if (ab) posCount[ab] = (posCount[ab] || 0) + 1; }
         myDays.add(g.date); rosterGames.push({date: g.date, pk: g.pk, v: g.venue});
         for (const p of Object.values(pl)) {
           if (p.person.id === id || p.status?.code !== 'A') continue;
@@ -666,7 +667,7 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
     say('Done', 1, 1);
     const pk = h => h && ({from: [h.city, h.state || h.country].filter(Boolean).join(', '), name: h.name, PA: h.PA, AB: h.AB, H: h.H, K: h.K, BB: h.BB, HR: h.HR, HBP: h.HBP, AVG: h.AVG, OPS: h.OPS, region: h.region, mlbG: h.mlbG, allStars: h.allStars});
     return {
-      v: 1, kind: 'hitter', role: 'hitter', id, name: person.fullName, bats: person.batSide?.code, pos: person.primaryPosition?.abbreviation || '',
+      v: 1, kind: 'hitter', role: 'hitter', id, name: person.fullName, bats: person.batSide?.code, pos: (Object.entries(posCount).filter(([k]) => k !== 'P').sort((a, b) => b[1] - a[1])[0] || [person.primaryPosition?.abbreviation || ''])[0],
       born: [person.birthCity, person.birthStateProvince, person.birthCountry].filter(Boolean).join(', '),
       seasons, first: seasons[0], last: seasons[seasons.length - 1], highest: LEVEL[highest],
       orgs: [...orgs.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]),
@@ -1308,8 +1309,9 @@ function unlock(id) { unlocked.mem[id] = 1; try { localStorage.setItem(key(id), 
 const FOOT = `Made by <b>KuzPitching</b> · <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching · <b>Get yours: link in bio</b>`;
 let W = null, idx = 0, slides = [];
 const stage = $('#stage');
-function fit() { const sw = $('#sw'); const w = sw.getBoundingClientRect().width; if (w > 0) stage.style.transform = `scale(${w / 405})`; }
-if (window.ResizeObserver) new ResizeObserver(fit).observe($('#sw'));
+function fit() { const a = $('#area').getBoundingClientRect(); if (!a.width || !a.height) return; const w = Math.min(a.width, a.height * 405 / 720, 648); const sw = $('#sw'); sw.style.width = w + 'px'; sw.style.height = w * 720 / 405 + 'px'; stage.style.transform = `scale(${w / 405})`; }
+if (window.ResizeObserver) new ResizeObserver(fit).observe($('#area'));
+if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));
 if (document.fonts) document.fonts.ready.then(fit);
 window.addEventListener('resize', fit);
@@ -1334,13 +1336,15 @@ function render() {
     <div class="dl"><button type="button" id="carousel" class="carbtn">⬇ IG carousel (4:5)</button><button type="button" id="listdl" class="listbtn">⬇ ${W.kind === 'hitter' ? 'MLB hit list' : 'MLB K list'}</button></div>`;
   fit();
   stage.querySelectorAll('[data-csdl]').forEach(b => b.onclick = e => { e.stopPropagation(); csListImage(); });
-  $('.tap.l', stage).onclick = () => go(idx - 1); $('.tap.r', stage).onclick = () => go(idx + 1);
+  $('.tap.l', stage).onclick = () => { if (idx > 0) go(idx - 1); }; $('.tap.r', stage).onclick = () => go(idx + 1);
   stage.querySelectorAll('.replay').forEach(r => r.onclick = e => { e.stopPropagation(); playJourney(r.closest('.slide')); });
   $('#prev').onclick = () => go(idx - 1); $('#next').onclick = () => go(idx + 1); $('#share').onclick = share; $('#carousel').onclick = carousel; $('#listdl').onclick = listImage;
   go(idx);
 }
 function go(i, fromLock) {
+  if (i < 0) { closeDeck(); return; }
   idx = Math.max(0, Math.min(slides.length - 1, i));
+  const pb = $('#prev'); if (pb) pb.textContent = idx === 0 ? '‹ Search' : '‹ Back';
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
   if (slides[idx].querySelector('[data-journey]')) playJourney(slides[idx]);
   const locked = !!slides[idx].querySelector('[data-lock]') && !unlocked(W.id);
@@ -1348,9 +1352,9 @@ function go(i, fromLock) {
   $('#share').disabled = locked; $('#share').style.opacity = locked ? .5 : 1;
   if (fromLock) toast('Share this slide (or any other) to unlock your nemesis.');
 }
-document.addEventListener('keydown', e => { if ($('#deck').style.display !== 'flex') return; if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
+document.addEventListener('keydown', e => { if ($('#deck').style.display !== 'block') return; if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft' && idx > 0) go(idx - 1); });
 let tx = null; stage.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
-stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1)); tx = null; });
+stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50 && (dx < 0 || idx > 0)) go(idx + (dx < 0 ? 1 : -1)); tx = null; });
 
 async function snap(el) {
   const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:405px;height:720px';
@@ -1525,10 +1529,10 @@ async function csListImage() {
   finally { holder.remove(); }
 }
 // ---------- start screen ----------
-fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'flex') { const k = idx; render(); go(k); } } }).catch(() => {});
+fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'block') { const k = idx; render(); go(k); } } }).catch(() => {});
 const SITE = 'https://minorleaguewrapped.pages.dev/';
 const linkFor = w => SITE + '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '');
-const open = w => { W = w; idx = 0; $('#start').style.display = 'none'; $('#deck').style.display = 'flex'; fit(); render();
+const open = w => { W = w; idx = 0; $('#start').style.display = 'none'; $('#deck').style.display = 'block'; render(); requestAnimationFrame(fit); setTimeout(fit, 300); setTimeout(fit, 1000);
   try { if (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
 $('#link').onclick = async () => {
   const url = linkFor(W), text = `${W.name}'s Minor League Career Wrapped. Find yours too:`;
@@ -1536,7 +1540,7 @@ $('#link').onclick = async () => {
   try { await navigator.clipboard.writeText(url); toast('Link copied: ' + url.replace('https://', ''), 3500); }
   catch (e) { toast(url.replace('https://', ''), 6000); }
 };
-$('#close').onclick = () => { $('#deck').style.display = 'none'; $('#start').style.display = 'grid'; };
+function closeDeck() { $('#deck').style.display = 'none'; $('#start').style.display = 'grid'; try { if (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname)) history.replaceState(null, '', location.pathname); } catch (e) {} }
 { const seen = new Set(), list = Object.values(ORGS).filter(c => !c[3] && !seen.has(c[0]) && seen.add(c[0]));
   const html = list.map(c => `<b style="background:${c[1]};box-shadow:inset 0 0 0 3px ${c[2]},0 2px 6px #0004" title="${c[0]}">${c[0]}</b>`).join('');
   const wl = $('#wheel'); if (wl) wl.innerHTML = html + html; }
