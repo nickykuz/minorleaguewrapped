@@ -149,7 +149,7 @@ svg text{font-family:Archivo,system-ui,sans-serif}
     <div id="load"><div class="bar"><i></i></div><div class="msg"></div></div>
     <div class="err" id="err"></div>
     <div class="by">Made by <b>KuzPitching</b> · <span style="white-space:nowrap"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching</span> · Affiliated MiLB pitchers &amp; hitters, 2005–2026</div>
-    <div class="disc">Unofficial fan project. Not affiliated with or endorsed by MLB, MiLB or any team; team names belong to their owners. Stats come from MLB's public data and may be missing games or have errors. Affiliated minor leagues only, 2005–2026 (Mexican League not included). Nothing you search is collected or stored; your browser only remembers which nemesis cards you've unlocked.</div>
+    <div class="disc">Unofficial fan project. Not affiliated with or endorsed by MLB, MiLB or any team; team names belong to their owners. Stats come from MLB's public data and may be missing games or have errors. Affiliated minor leagues only, 2005–2026 (Mexican League not included). Anonymous visit counts via Cloudflare Web Analytics (no cookies); nothing you search is stored, and your browser only remembers which nemesis cards you've unlocked.</div>
   </div>
 </section>
 
@@ -1588,7 +1588,7 @@ async function go2(id, kind = 'p') {
   if (pid && !(typeof EMBEDDED !== 'undefined' && W)) { const kind = q.get('k') === 'h' ? 'h' : 'p'; KIND = kind; document.querySelectorAll('.kind button').forEach(x => { const on = x.dataset.k === kind; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); }); go2(pid, kind); } }
 }
 </script>
-<!-- Cloudflare Web Analytics: replace YOUR_TOKEN_HERE with the token from Cloudflare > Analytics & Logs > Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "02ae57a2d2864497bf8e312a5914dd83"}'></script>
 </body>
 </html>
