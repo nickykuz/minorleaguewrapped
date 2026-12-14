@@ -1588,5 +1588,7 @@ async function go2(id, kind = 'p') {
   if (pid && !(typeof EMBEDDED !== 'undefined' && W)) { const kind = q.get('k') === 'h' ? 'h' : 'p'; KIND = kind; document.querySelectorAll('.kind button').forEach(x => { const on = x.dataset.k === kind; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); }); go2(pid, kind); } }
 }
 </script>
+<!-- Cloudflare Web Analytics: replace YOUR_TOKEN_HERE with the token from Cloudflare > Analytics & Logs > Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
 </body>
 </html>
