@@ -41,6 +41,7 @@ button{font:inherit;cursor:pointer}
 #res .none{cursor:default;opacity:.7}#res .none:hover{background:none;color:inherit}
 .demo{margin-top:18px;width:100%;padding:14px;border:0;border-radius:14px;background:#E0B04B;color:#1E4D2B;font-weight:800;min-height:48px}
 .by{margin-top:22px;font-size:13px;opacity:.75}
+.disc{margin-top:12px;font-size:11px;line-height:1.4;opacity:.55}
 #load{margin-top:16px;display:none}
 #load .bar{height:8px;border-radius:9px;background:#ffffff25;overflow:hidden}
 #load .bar i{display:block;height:100%;width:0;background:#E0B04B;transition:width .2s}
@@ -48,11 +49,16 @@ button{font:inherit;cursor:pointer}
 .kind{display:flex;gap:6px;margin:14px 0 10px;background:#00000030;padding:4px;border-radius:999px}
 .kind button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:800;background:transparent;color:inherit;min-height:44px;opacity:.75}
 .kind button.on{background:#E0B04B;color:#1E4D2B;opacity:1}
-.listbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:-134px;border:0;background:none;color:#E0B04B;font-weight:800;font-size:13px;text-decoration:underline;min-height:36px;white-space:nowrap}
+.listbtn{border:0;background:none;color:#E0B04B;font-weight:800;font-size:13px;text-decoration:underline;min-height:36px;white-space:nowrap}
+.csdl{margin-top:auto;align-self:center;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;background:var(--a);color:var(--bg);position:relative;z-index:5;min-height:40px}
 .err{color:#ffb4a8;margin-top:10px;font-size:14px}
 /* deck */
 #deck{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000}
-#stage{width:405px;height:720px;position:relative;transform-origin:center center}
+.dk{display:flex;flex-direction:column;align-items:center;gap:6px}
+#sw{position:relative}
+#stage{width:405px;height:720px;position:absolute;left:0;top:0;transform-origin:top left}
+#controls{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .slide{position:absolute;inset:0;width:405px;height:720px;overflow:hidden;border-radius:18px;display:none;flex-direction:column;padding:56px 26px 74px}
 .slide.on{display:flex}
 .slide::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:2px solid currentColor;opacity:.08;pointer-events:none}
@@ -79,7 +85,7 @@ button{font:inherit;cursor:pointer}
 .stat{border-radius:12px;padding:10px;background:#00000018}
 .stat b{display:block;font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;font-size:24px;line-height:1.05}
 .stat span{font-size:11.5px;font-weight:600;opacity:.85}
-.ui{position:absolute;left:0;right:0;bottom:-58px;display:flex;justify-content:center;gap:10px}
+.ui{display:flex;justify-content:center;gap:10px}
 .ui button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:#F4F1E8;color:#111;min-height:44px}
 .ui button.ghost{background:#ffffff22;color:#fff}
 .dots{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;gap:5px;z-index:3;pointer-events:none}
@@ -91,9 +97,9 @@ button{font:inherit;cursor:pointer}
 .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:4}
 .lock .d{font-size:30px;line-height:1.05;margin:14px 0 18px}
 .lock button{border:0;border-radius:999px;padding:14px 22px;font-weight:800;background:#E0B04B;color:#1E4D2B;min-height:48px;position:relative;z-index:5}
-.carbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:-104px;border:0;background:none;color:#F4F1E8;font-weight:800;font-size:13px;text-decoration:underline;opacity:.85;min-height:36px;white-space:nowrap}
-.linkbtn{position:fixed;top:10px;left:10px;z-index:9;border:0;border-radius:999px;background:#ffffff26;color:#fff;height:44px;padding:0 14px;font-weight:800;font-size:13px}
-.close{position:fixed;top:12px;right:12px;z-index:9;border:0;border-radius:999px;background:#ffffff22;color:#fff;width:44px;height:44px;font-size:20px}
+.carbtn{border:0;background:none;color:#F4F1E8;font-weight:800;font-size:13px;text-decoration:underline;opacity:.85;min-height:36px;white-space:nowrap}
+.linkbtn{border:0;border-radius:999px;background:#ffffff26;color:#fff;height:36px;padding:0 16px;font-weight:800;font-size:13px}
+.close{position:fixed;top:6px;right:6px;z-index:9;border:0;border-radius:999px;background:#ffffff22;color:#fff;width:40px;height:40px;font-size:20px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#F4F1E8;color:#111;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center}
 /* lists */
 .names{display:grid;gap:7px}
@@ -142,13 +148,17 @@ svg text{font-family:Archivo,system-ui,sans-serif}
     <div id="load"><div class="bar"><i></i></div><div class="msg"></div></div>
     <div class="err" id="err"></div>
     <div class="by">Made by <b>KuzPitching</b> · <span style="white-space:nowrap"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching</span> · Affiliated MiLB pitchers &amp; hitters, 2005–2026</div>
+    <div class="disc">Unofficial fan project. Not affiliated with or endorsed by MLB, MiLB or any team; team names belong to their owners. Stats come from MLB's public data and may be missing games or have errors. Affiliated minor leagues only, 2005–2026 (Mexican League not included). Nothing you search is collected or stored; your browser only remembers which nemesis cards you've unlocked.</div>
   </div>
 </section>
 
 <section id="deck" aria-label="Your Wrapped">
   <button class="close" id="close" aria-label="Back to search">×</button>
-  <button class="linkbtn" id="link" type="button">🔗 Send this Wrapped</button>
-  <div id="stage"></div>
+  <div class="dk">
+    <button class="linkbtn" id="link" type="button">🔗 Send this Wrapped</button>
+    <div id="sw"><div id="stage"></div></div>
+    <div id="controls"></div>
+  </div>
 </section>
 <div class="toast" id="toast"></div>
 
@@ -548,7 +558,7 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
 
     // 5. Play-by-play of every game played: pitchers faced + fielders on the field with you
     const appList = [...apps.values()];
-    const vs = new Map(), field = new Map(); let lookK = 0, sombreros = 0, myDefOuts = 0; done = 0;
+    const vs = new Map(), field = new Map(), csMap = new Map(); let lookK = 0, sombreros = 0, myDefOuts = 0; done = 0;
     const FIELD = new Set(['2', '3', '4', '5', '6', '7', '8', '9']);
     await pool(appList, 10, async a => {
       const [pbp, bx] = await Promise.all([getJSON(`${API}/game/${a.pk}/playByPlay`), getJSON(`${API}/game/${a.pk}/boxscore?fields=teams,home,away,team,id,players,person,fullName,allPositions,code,battingOrder`)]);
@@ -575,6 +585,15 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
         if (weField && made && [...cur.values()].includes(id)) {
           myDefOuts += made;
           for (const v of cur.values()) { if (v === id) continue; let f = field.get(v); if (!f) { f = {id: v, name: mine['ID' + v]?.person?.fullName || '', outs: 0, games: new Set()}; field.set(v, f); } f.outs += made; f.games.add(a.pk); }
+        }
+        // Runners you threw out stealing or picked off while catching
+        for (const rn of (p.runners || [])) {
+          const ev = rn.details?.eventType || '';
+          if (!/caught_stealing|pickoff/.test(ev) || !rn.movement?.isOut) continue;
+          if (!(rn.credits || []).some(c => c.player?.id === id && (c.position?.code === '2' || c.position?.abbreviation === 'C'))) continue;
+          const r = rn.details?.runner; if (!r) continue;
+          let c = csMap.get(r.id); if (!c) { c = {id: r.id, name: r.fullName, cs: 0, po: 0}; csMap.set(r.id, c); }
+          if (/^pickoff/.test(ev)) c.po++; else c.cs++;
         }
         if (p.matchup?.batter?.id !== id || p.result?.type !== 'atBat') continue;
         const pi = p.matchup.pitcher; const ev = p.result.eventType;
@@ -609,6 +628,12 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
     const lockerMLB = [...allMates.keys()].filter(k => (mateInfo.get(k)?.mlbG || 0) > 0).length;
     const lockerStars = [...allMates.keys()].filter(k => (mateInfo.get(k)?.allStars || 0) > 0).length;
 
+    // Who the runners you gunned down were
+    await pool(chunk([...csMap.keys()], 80), 4, async c => {
+      const j = await getJSON(`${API}/people?personIds=${c.join(',')}&hydrate=awards,stats(group=[hitting],type=[career],sportId=1)`);
+      for (const p of (j?.people || [])) { const r = csMap.get(p.id); if (!r) continue; r.allStars = new Set((p.awards || []).filter(a => a.id === 'ALAS' || a.id === 'NLAS' || /^(AL|NL) All-Star$/.test(a.name || '')).map(a => a.season)).size; r.mlbG = p.stats?.[0]?.splits?.[0]?.stat?.gamesPlayed || 0; }
+    });
+    const csList = [...csMap.values()].map(r => ({name: r.name, cs: r.cs, po: r.po, allStars: r.allStars || 0, mlbG: r.mlbG || 0})).sort((a, b) => (b.allStars - a.allStars) || (b.mlbG - a.mlbG) || ((b.cs + b.po) - (a.cs + a.po)));
     const pitchers = [...vs.values()].map(l => ({...finish(l), ...(info.get(l.id) || {})}));
     for (const h of pitchers) h.region = regionOf(h.country, h.state);
     const fame = (a, b) => (b.allStars - a.allStars) || (b.mlbG - a.mlbG);
@@ -656,7 +681,7 @@ const JGEO = {"view":[975,640],"states":"M701,501L701,501L701,501ZM695,401L739,3
       pitchersFaced: pitchers.length, lookK, sombreros, pbpK: pitchers.reduce((s, h) => s + h.K, 0),
       kTop: [...pitchers].filter(h => h.K > 0).sort((a, b) => b.K - a.K || a.PA - b.PA).slice(0, 3).map(h => ({name: h.name, K: h.K, PA: h.PA, allStars: h.allStars || 0, mlbG: h.mlbG || 0})),
       mlbPitchersHit: mlbHits.length, allStarsHit: pitchers.filter(h => h.H > 0 && h.allStars > 0).length,
-      mlbHomers: pitchers.filter(h => h.HR > 0 && h.mlbG > 0).length, mlbHits
+      csList, mlbHomers: pitchers.filter(h => h.HR > 0 && h.mlbG > 0).length, mlbHits
     };
   }
 
@@ -1036,7 +1061,7 @@ function build(w) {
       <div data-snap-nem>😈 Nemesis: <b>${unlocked(w.id) ? esc(ne?.name || '—') : '🔒 share to unlock'}</b></div>
     </div>
     <div style="margin-top:auto">${w.orgs.map(orgTag).join('')}</div>`);
-  S.push(endCard(w), finePrint());
+  S.push(endCard(w));
   return S;
 }
 
@@ -1081,25 +1106,15 @@ function buildShared(w) {
     <div class="grid" style="margin-top:auto;padding-top:8px;gap:6px;margin-bottom:14px">${[['teammates', w.lockerTotal || '—'], ['reached MLB', w.lockerMLB || 0], ['All-Stars', w.lockerStars ?? LR.filter(x => x.allStars).length]].map(([k, v]) => `<div class="stat" style="background:#ffffff14"><b>${v}</b><span>${k}</span></div>`).join('')}</div>`);
   return O;
 }
-function finePrint() {
-  return `<div class="kick">THE FINE PRINT</div>
-  <div class="h" style="font-size:26px">Just for fun.</div>
-  <div class="sub" style="font-size:13px;display:grid;gap:10px;margin-top:6px">
-    <div>Minor League Career Wrapped is an independent fan project by KuzPitching. It is not affiliated with, endorsed by, or sponsored by Minor League Baseball (MiLB), Major League Baseball (MLB), the MLB Players Association (MLBPA), any team, or Spotify.</div>
-    <div>Team, league and player names are used only to describe careers and belong to their owners. No logos or official marks are used.</div>
-    <div>Stats are compiled from public sources and may contain errors. Provided for entertainment only, with no guarantee of accuracy.</div>
-    <div>Free, no ads.</div>
-  </div>`;
-}
 function endCard(w) {
   const hit = w.kind === 'hitter';
   return `<div class="kick">THAT'S A WRAP</div>
     <div class="d pop" style="font-size:54px;line-height:.95;margin:24px 0 18px">Enjoyed this?</div>
     <div class="h" style="font-size:30px">Tag me in your story on IG!</div>
     <div class="d" style="font-size:40px;color:var(--a);margin-top:14px">@kuzpitching</div>
-    <div class="sub" style="margin-top:8px;font-weight:800">Get your own Wrapped from the link in my bio.</div>
     <div class="sub" style="margin-top:22px">Share your favorite card, tag <b>@kuzpitching</b>, and send it to your old teammates so they can get theirs.</div>
-    <div class="sub" style="margin-top:14px;padding:10px 12px;border-radius:12px;background:#00000014;font-size:14.5px">⬇ <b>Bonus:</b> tap <b>${hit ? 'Download every MLB pitcher you got a hit off' : 'Download every MLB hitter you struck out'}</b> below the card to save your full list${hit ? ` (${w.mlbPitchersHit || 0} big league arms, homers highlighted)` : ` (${(w.mlbK || []).length || w.mlbHittersK || 0} big leaguers)`} in one image.</div>
+    <div class="sub" style="margin-top:10px;font-weight:800">Get yours: tap the link in the <span style="color:var(--a)">@kuzpitching</span> bio.</div>
+    <div class="sub" style="margin-top:14px;padding:10px 12px;border-radius:12px;background:#00000014;font-size:14.5px">⬇ <b>Bonus:</b> tap <b>${hit ? '⬇ MLB hit list' : '⬇ MLB K list'}</b> below the card to save your full list${hit ? ` (${w.mlbPitchersHit || 0} big league arms, homers highlighted)` : ` (${(w.mlbK || []).length || w.mlbHittersK || 0} big leaguers)`} in one image.</div>
     <div class="sub" style="margin-top:auto;font-weight:800">Thanks for the memories, ${esc(w.name.split(' ')[0])}. ⚾</div>`;
 }
 
@@ -1145,6 +1160,7 @@ const HQ = {
   bigNames: [[0, ['The big leaguers were lucky to dodge you.', 'Every hit counted anyway.', 'You saw some arms.']], [10, ['You took some big leaguers deep.', 'A few future MLB arms remember you.', 'Tell the grandkids who you hit.']], [Infinity, ['Big league arms, meet your nightmare.', 'Your hit list reads like an MLB staff.', 'MLB pitchers know your swing.']]],
   facedOps: [[.55, ['He owned you. Tag him anyway.', 'He saw you well. Too well.', 'Long walks back to the dugout.']], [.85, ['A fair fight every time.', 'Even matchup. Good baseball.', 'You two kept it interesting.']], [Infinity, ['You owned him. And he knows it.', 'He still sees your swing.', 'He was glad to see you go.']]],
   nemesis: [[.15, ['He had your number. And your address.', 'Every at-bat was a long walk back.', 'Some pitchers just own you.']], [.4, ['He had your number.', 'He made it look easy.', 'You probably still think about him.']], [Infinity, ['He got the better of you more than anyone.', 'Your toughest at-bats came against him.', 'He won most of your battles.']]],
+  gun: [[15, ['A few runners learned the hard way.', 'Run on you? Bold choice.', 'Every one of them walked back.']], [60, ['Runners checked twice before going.', 'Your arm kept the running game honest.', 'Base stealers had a problem.']], [Infinity, ['The running game was closed for business.', 'Stolen bases? Not on your watch.', 'Base coaches put up the stop sign.']]],
   kfile: [[20, ['Swing hard in case you hit it.', 'The fans in the front row felt the breeze.', 'Three strikes, but never cheated yourself.']], [50, ['A few walks back to the dugout. Every hitter has them.', 'Some days the pitcher wins.', 'Sat down a few times. Got back up.']], [80, ['Pitchers had to work for every one.', 'Tough out. Hard to strike out.', 'Pitchers didn’t get many free ones.']], [Infinity, ['Good luck striking this guy out.', 'Bat-to-ball wizard.', 'Pitchers ran out of ideas.']]],
   field: [[200, ['A quick partnership on the dirt.', 'Short run, real chemistry.', 'You knew where he’d be.']], [600, ['Partners in leather.', 'Same field, same signs.', 'You covered for each other a lot.']], [Infinity, ['You two could play defense blindfolded.', 'Basically the same glove.', 'Partners for life.']]]
 };
@@ -1206,6 +1222,20 @@ function buildH(w) {
     <div class="sub" style="margin-top:auto;font-weight:700;font-size:16px;opacity:.85">${esc(tierPick(HQ.field, Math.floor(f1.outs / 3), w.id, 'field'))}</div>
     <div class="sub" style="font-weight:800;font-size:22px">Tag your fielding partner! 🧤</div>
     <div class="runners">${FL.slice(1, 3).map((x, i) => `<div><span>${i + 2}. ${esc(x.name)}</span><b>${inn(x.outs)} inn</b></div>`).join('')}</div>` : '<div class="sub">You did your damage from the DH spot.</div>'}`);
+  // Behind the plate (catchers only)
+  { const CL = w.csList || [];
+    if (CL.length) {
+      const csT = CL.reduce((a, r) => a + r.cs, 0), poT = CL.reduce((a, r) => a + r.po, 0), big = CL.filter(r => r.mlbG > 0 || r.allStars > 0);
+      const st = n => n ? ` <span style="color:var(--a);letter-spacing:1px">${'★'.repeat(Math.min(n, 5))}</span>` : '';
+      const what = r => [r.cs ? r.cs + ' CS' : '', r.po ? r.po + ' PO' : ''].filter(Boolean).join(' · ');
+      S.push(`<div class="kick">BEHIND THE PLATE</div><div class="h" style="font-size:24px">${esc(tierPick(HQ.gun, csT + poT, w.id, 'gun'))}</div>
+      <div class="big pop" style="font-size:96px">${csT + poT}</div><div class="h" style="font-size:22px">runners you gunned down</div>
+      <div class="grid" style="margin-top:6px">${[['caught stealing', csT], ['picked off', poT], ['big leaguers', big.length]].map(([k, v]) => `<div class="stat" style="background:#ffffff14"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+      <div style="margin-top:14px;font-weight:800;font-size:13px;color:var(--a)">BIG LEAGUERS YOU THREW OUT</div>
+      <div class="names" style="margin-top:6px">${big.length ? big.slice(0, 5).map((r, i) => `<div class="nm"><span>${i + 1}. ${esc(r.name)}${st(r.allStars)}</span><em>${what(r)}</em></div>`).join('') : '<div class="sub">No big leaguers… yet.</div>'}</div>
+      <div class="note">★ = MLB All-Star pick. All-Stars first, then MLB games. CS = caught stealing, PO = picked off.</div>
+      <button type="button" class="csdl" data-csdl>⬇ Download every runner you threw out</button>`);
+    } }
   const mf = w.mostFaced;
   const lineHTML = h => `<div class="line">${[['AVG', f3(h.AVG)], ['H', h.H], ['K', h.K], ['HR', h.HR], ['OPS', f3(h.OPS)]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`;
   S.push(`<div class="kick">THE PITCHER YOU SAW THE MOST</div>
@@ -1263,7 +1293,7 @@ function buildH(w) {
       <div data-snap-nem>😈 Nemesis: <b>${unlocked(w.id) ? esc(ne?.name || '—') : '🔒 share to unlock'}</b></div>
     </div>
     <div style="margin-top:auto">${w.orgs.map(orgTag).join('')}</div>`);
-  S.push(endCard(w), finePrint());
+  S.push(endCard(w));
   return S;
 }
 
@@ -1274,10 +1304,10 @@ unlocked.mem = {};
 function unlock(id) { unlocked.mem[id] = 1; try { localStorage.setItem(key(id), '1'); } catch (e) {} }
 
 // ---------- deck ----------
-const FOOT = `Made by <b>KuzPitching</b> · <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching · <span class="url">Get yours: link in bio</span>`;
+const FOOT = `Made by <b>KuzPitching</b> · <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching · <b>Get yours: link in bio</b>`;
 let W = null, idx = 0, slides = [];
 const stage = $('#stage');
-function fit() { const s = Math.min(window.innerWidth / 405, (window.innerHeight - 240) / 720, 1.6); stage.style.transform = `translateY(-55px) scale(${s})`; }
+function fit() { const ch = ($('#controls').offsetHeight || 84) + 36 + 12 + 8; const s = Math.min((window.innerWidth - 4) / 405, (window.innerHeight - ch) / 720, 1.6); stage.style.transform = `scale(${s})`; const sw = $('#sw'); sw.style.width = 405 * s + 'px'; sw.style.height = 720 * s + 'px'; }
 window.addEventListener('resize', fit);
 function render() {
   const html = build(W); stage.innerHTML = '';
@@ -1295,10 +1325,11 @@ function render() {
     L.querySelector('button').onclick = () => go(0, true);
     slides[lockIdx].appendChild(L);
   } else slides[lockIdx].querySelector('[data-lock]').classList.remove('lock-wrap');
-  stage.insertAdjacentHTML('beforeend', `<button class="tap l" aria-label="Previous"></button><button class="tap r" aria-label="Next"></button>
-    <div class="ui"><button type="button" class="ghost" id="prev">‹ Back</button><button type="button" id="share">Share this slide</button><button type="button" class="ghost" id="next">Next ›</button></div>
-    <button type="button" id="carousel" class="carbtn">⬇ Download as IG carousel (4:5)</button>
-    <button type="button" id="listdl" class="listbtn">⬇ ${W.kind === 'hitter' ? 'Download every MLB pitcher you got a hit off' : 'Download every MLB hitter you struck out'}</button>`);
+  stage.insertAdjacentHTML('beforeend', `<button class="tap l" aria-label="Previous"></button><button class="tap r" aria-label="Next"></button>`);
+  $('#controls').innerHTML = `<div class="ui"><button type="button" class="ghost" id="prev">‹ Back</button><button type="button" id="share">Share this slide</button><button type="button" class="ghost" id="next">Next ›</button></div>
+    <div class="dl"><button type="button" id="carousel" class="carbtn">⬇ IG carousel (4:5)</button><button type="button" id="listdl" class="listbtn">⬇ ${W.kind === 'hitter' ? 'MLB hit list' : 'MLB K list'}</button></div>`;
+  fit();
+  stage.querySelectorAll('[data-csdl]').forEach(b => b.onclick = e => { e.stopPropagation(); csListImage(); });
   $('.tap.l', stage).onclick = () => go(idx - 1); $('.tap.r', stage).onclick = () => go(idx + 1);
   stage.querySelectorAll('.replay').forEach(r => r.onclick = e => { e.stopPropagation(); playJourney(r.closest('.slide')); });
   $('#prev').onclick = () => go(idx - 1); $('#next').onclick = () => go(idx + 1); $('#share').onclick = share; $('#carousel').onclick = carousel; $('#listdl').onclick = listImage;
@@ -1319,7 +1350,7 @@ stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.c
 
 async function snap(el) {
   const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:405px;height:720px';
-  const c = el.cloneNode(true); c.classList.add('on'); c.querySelector('.lock')?.remove(); c.querySelector('.dots')?.remove(); c.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); c.querySelectorAll('.leg').forEach(l => { l.style.strokeDasharray = 'none'; l.style.strokeDashoffset = 0; }); c.querySelector('.plane')?.remove(); c.querySelector('.replay')?.remove(); const mm = c.querySelector('[data-miles]'); if (mm) mm.textContent = (+mm.dataset.miles).toLocaleString(); c.querySelectorAll('[data-jc]').forEach(x => x.textContent = x.dataset.final); c.querySelectorAll('.jq').forEach(x => x.style.opacity = 1);
+  const c = el.cloneNode(true); c.classList.add('on'); c.querySelector('.lock')?.remove(); c.querySelectorAll('[data-csdl]').forEach(x => x.remove()); c.querySelector('.dots')?.remove(); c.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); c.querySelectorAll('.leg').forEach(l => { l.style.strokeDasharray = 'none'; l.style.strokeDashoffset = 0; }); c.querySelector('.plane')?.remove(); c.querySelector('.replay')?.remove(); const mm = c.querySelector('[data-miles]'); if (mm) mm.textContent = (+mm.dataset.miles).toLocaleString(); c.querySelectorAll('[data-jc]').forEach(x => x.textContent = x.dataset.final); c.querySelectorAll('.jq').forEach(x => x.style.opacity = 1);
   holder.appendChild(c); document.body.appendChild(holder);
   try { const cv = await html2canvas(c, {scale: 1080 / 405, backgroundColor: null, useCORS: true, logging: false}); return await new Promise(r => cv.toBlob(r, 'image/png')); }
   finally { holder.remove(); }
@@ -1345,7 +1376,7 @@ async function share() {
 
 // ---------- Instagram carousel export (1080x1350) ----------
 function cleanClone(el) {
-  const c = el.cloneNode(true); c.querySelector('.lock')?.remove(); c.querySelector('.dots')?.remove(); c.querySelector('.foot')?.remove();
+  const c = el.cloneNode(true); c.querySelector('.lock')?.remove(); c.querySelectorAll('[data-csdl]').forEach(x => x.remove()); c.querySelector('.dots')?.remove(); c.querySelector('.foot')?.remove();
   c.querySelector('[data-lock]')?.classList.remove('lock-wrap');
   c.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); c.querySelectorAll('.leg').forEach(l => { l.style.strokeDasharray = 'none'; l.style.strokeDashoffset = 0; });
   c.querySelector('.plane')?.remove(); c.querySelector('.replay')?.remove();
@@ -1379,7 +1410,7 @@ function fitCard(card) {
 }
 function fitFoot(f, maxW) {
   // Shrink the footer text until the whole line fits inside the card with side margins.
-  if (!f) return; let fs = 10; f.style.fontSize = fs + 'px';
+  if (!f) return; let fs = 12; f.style.fontSize = fs + 'px';
   while (f.scrollWidth > maxW && fs > 6) { fs -= 0.25; f.style.fontSize = fs + 'px'; }
 }
 async function carousel() {
@@ -1453,12 +1484,48 @@ async function listImage() {
   } catch (e) { toast("Couldn't make the image here. Try again on the KuzPitching site."); }
   finally { holder.remove(); btn.textContent = label; btn.disabled = false; }
 }
+
+// ---------- catcher list download (one tall image) ----------
+async function csListImage() {
+  const L = W.csList || []; if (!L.length) return;
+  const csT = L.reduce((a, r) => a + r.cs, 0), poT = L.reduce((a, r) => a + r.po, 0), big = L.filter(r => r.mlbG > 0 || r.allStars > 0).length;
+  const cols = L.length > 36 ? 2 : 1, per = Math.ceil(L.length / cols);
+  const row = (r, i) => { const right = [r.cs ? r.cs + ' CS' : '', r.po ? `<b style="color:#E0B04B">${r.po} PO</b>` : ''].filter(Boolean).join(' · ');
+    return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:3px 6px;border-radius:6px;${r.po ? 'background:rgba(224,176,75,.16);border-left:3px solid #E0B04B;' : 'border-left:3px solid transparent;'}${r.allStars ? 'font-weight:800;' : ''}border-bottom:1px solid #ffffff12">
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:${cols > 1 ? 10.5 : 13}px"><span style="opacity:.5">${i + 1}.</span> <span style="color:#A9CBEA">${esc(r.name)}</span>${r.allStars ? ` <span style="color:#E0B04B">${'★'.repeat(Math.min(r.allStars, 5))}</span>` : ''}${r.mlbG > 0 && !r.allStars ? ' <span style="opacity:.45;font-size:8.5px">MLB</span>' : ''}</span>
+      <span style="white-space:nowrap;font-size:${cols > 1 ? 9.5 : 11.5}px;opacity:.85">${right}</span></div>`; };
+  const card = document.createElement('div');
+  card.style.cssText = 'width:405px;background:#0F1E33;color:#F4F1E8;padding:28px 18px 18px;font-family:Archivo,system-ui,sans-serif;position:relative;overflow:hidden';
+  const stat = (v, k) => `<div style="flex:1;background:#ffffff14;border-radius:10px;padding:7px 8px"><div style="font-family:'Alfa Slab One',Rockwell,Georgia,serif;font-size:20px">${v}</div><div style="font-size:10px;font-weight:700;opacity:.8">${k}</div></div>`;
+  card.innerHTML = `<div style="position:absolute;right:-80px;top:-80px;width:220px;height:220px;border-radius:50%;border:3px dashed #B3192B;opacity:.25"></div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:.04em;opacity:.8">MINOR LEAGUE CAREER WRAPPED</div>
+    <div style="font-family:'Alfa Slab One',Rockwell,Georgia,serif;font-size:32px;line-height:1;margin:8px 0 6px">${esc(W.name)}</div>
+    <div style="font-family:'Alfa Slab One',Rockwell,Georgia,serif;font-size:19px;line-height:1.1;color:#E0B04B">Every runner I threw out or picked off</div>
+    <div style="font-size:11px;opacity:.7;margin-top:4px">Catcher · ${W.first}–${W.last}</div>
+    <div style="display:flex;gap:8px;margin:12px 0 10px">${stat(L.length, 'runners')}${stat(csT, 'caught stealing')}${stat(poT, 'picked off')}${stat(big, 'big leaguers')}</div>
+    <div style="font-size:10px;font-weight:600;opacity:.6;margin-bottom:8px">★ = MLB All-Star pick · All-Stars first, then MLB games · gold = picked off · CS = caught stealing</div>
+    <div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:10px">${Array.from({length: cols}, (_, c) => `<div style="display:grid;gap:2px;align-content:start">${L.slice(c * per, (c + 1) * per).map((r, i) => row(r, c * per + i)).join('')}</div>`).join('')}</div>
+    <div class="lfoot" style="margin-top:16px;text-align:center;font-size:10px;font-weight:600;opacity:.8;white-space:nowrap;width:max-content;margin-left:auto;margin-right:auto">${FOOT}</div>`;
+  const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-10000px;top:0'; holder.appendChild(card); document.body.appendChild(holder);
+  try {
+    fitFoot(card.querySelector('.lfoot'), 405 - 36);
+    const h = card.offsetHeight, scale = Math.min(1080 / 405, 15000 / h);
+    const cv = await html2canvas(card, {scale, backgroundColor: '#0F1E33', useCORS: true, logging: false});
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const name = `${W.name.replace(/[^a-z0-9]+/gi, '-')}-runners-thrown-out.png`, file = new File([blob], name, {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], title: 'Minor League Career Wrapped'}); } catch (e) { if (e.name !== 'AbortError') throw e; } }
+    else { const dl = window.claude ? await window.claude.use('downloads').catch(() => null) : null;
+      if (dl) await dl.save({filename: name, data: blob}); else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } }
+    toast('Saved your full list.');
+  } catch (e) { toast("Couldn't make the image here. Try again on the KuzPitching site."); }
+  finally { holder.remove(); }
+}
 // ---------- start screen ----------
 fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'flex') { const k = idx; render(); go(k); } } }).catch(() => {});
-const SITE = 'https://minorleaguewrapped.nickkuzia.workers.dev/';
+const SITE = 'https://minorleaguewrapped.pages.dev/';
 const linkFor = w => SITE + '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '');
 const open = w => { W = w; idx = 0; $('#start').style.display = 'none'; $('#deck').style.display = 'flex'; fit(); render();
-  try { if (/workers\.dev$/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
+  try { if (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
 $('#link').onclick = async () => {
   const url = linkFor(W), text = `${W.name}'s Minor League Career Wrapped. Find yours too:`;
   try { if (navigator.share) { await navigator.share({title: 'Minor League Career Wrapped', text, url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
@@ -1513,6 +1580,5 @@ async function go2(id, kind = 'p') {
   if (pid && !(typeof EMBEDDED !== 'undefined' && W)) { const kind = q.get('k') === 'h' ? 'h' : 'p'; KIND = kind; document.querySelectorAll('.kind button').forEach(x => { const on = x.dataset.k === kind; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); }); go2(pid, kind); } }
 }
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02ae57a2d2864497bf8e312a5914dd83"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
