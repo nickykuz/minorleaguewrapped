@@ -1022,7 +1022,7 @@ function build(w) {
   const pool = `MiLB ${role}s with 50+ career innings, 2005–2026`;
   const S = [];
   // 1 Intro
-  S.push(`<div class="kick">MINOR LEAGUE CAREER WRAPPED</div>
+  S.push(`<div class="kick" translate="no">MINOR LEAGUE CAREER WRAPPED</div>
     <div class="d pop" style="font-size:58px;line-height:.92;margin:18px 0 18px">${esc(w.name)}</div>
     <div class="sub">${w.first}–${w.last}${since} · ${w.seasons.length} season${w.seasons.length > 1 ? 's' : ''} · ${new Set(w.teams.map(t => t.team)).size} team stops</div>
     <div style="margin-top:22px;font-weight:800">Reached <span style="color:var(--a)">${esc(w.highest)}</span></div>
@@ -1232,7 +1232,7 @@ function buildH(w) {
   const pool = 'MiLB hitters with 200+ career plate appearances, 2005–2026';
   const posName = {C: 'Catcher', '1B': 'First Base', '2B': 'Second Base', '3B': 'Third Base', SS: 'Shortstop', LF: 'Left Field', CF: 'Center Field', RF: 'Right Field', OF: 'Outfield', DH: 'Designated Hitter', IF: 'Infield', P: 'Pitcher'}[w.pos] || w.pos || 'Hitter';
   const S = [];
-  S.push(`<div class="kick">MINOR LEAGUE CAREER WRAPPED</div>
+  S.push(`<div class="kick" translate="no">MINOR LEAGUE CAREER WRAPPED</div>
     <div class="d pop" style="font-size:58px;line-height:.92;margin:18px 0 18px">${esc(w.name)}</div>
     <div class="sub">${esc(posName)} · ${w.first}–${w.last}${since} · ${w.seasons.length} season${w.seasons.length > 1 ? 's' : ''} · ${new Set(w.teams.map(t => t.team)).size} team stops</div>
     <div style="margin-top:22px;font-weight:800">Reached <span style="color:var(--a)">${esc(w.highest)}</span></div>
@@ -1357,11 +1357,11 @@ unlocked.mem = {};
 function unlock(id) { unlocked.mem[id] = 1; try { localStorage.setItem(key(id), '1'); } catch (e) {} }
 
 // ---------- deck ----------
-const FOOT = `Made by <b>KuzPitching</b> · <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching · <b>Get yours: link in bio</b>`;
+const FOOT = `Made by <b translate="no">KuzPitching</b> · <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching · <b>Get yours: link in bio</b>`;
 let W = null, idx = 0, slides = [];
-const stage = $('#stage');
+let stage = $('#stage');
 function fit() { const a = $('#area').getBoundingClientRect(); if (!a.width || !a.height) return; const w = Math.min(a.width, a.height * 405 / 720, 648); const sw = $('#sw'); sw.style.width = w + 'px'; sw.style.height = w * 720 / 405 + 'px'; stage.style.transform = `scale(${w / 405})`; }
-if (window.ResizeObserver) new ResizeObserver(fit).observe($('#area'));
+const deckRO = window.ResizeObserver ? new ResizeObserver(fit) : null; if (deckRO) deckRO.observe($('#area'));
 if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));
 if (document.fonts) document.fonts.ready.then(fit);
@@ -1387,7 +1387,7 @@ function render() {
     <div class="dl"><button type="button" id="carousel" class="carbtn">⬇ IG carousel (4:5)</button><button type="button" id="listdl" class="listbtn">⬇ ${W.kind === 'hitter' ? 'MLB hit list' : 'MLB K list'}</button></div>`;
   noTranslate(stage); fit(); fitSlides();
   stage.querySelectorAll('[data-csdl]').forEach(b => b.onclick = e => { e.stopPropagation(); csListImage(); });
-  $('.tap.l', stage).onclick = () => { if (idx > 0) go(idx - 1); }; $('.tap.r', stage).onclick = () => go(idx + 1);
+  $('.tap.l', stage).onclick = () => { if (idx > 0) go(idx - 1); else closeDeck(); }; $('.tap.r', stage).onclick = () => go(idx + 1);
   stage.querySelectorAll('.replay').forEach(r => r.onclick = e => { e.stopPropagation(); playJourney(r.closest('.slide')); });
   $('#prev').onclick = () => go(idx - 1); $('#next').onclick = () => go(idx + 1); $('#share').onclick = share; $('#carousel').onclick = carousel; $('#listdl').onclick = listImage;
   go(idx);
@@ -1408,7 +1408,7 @@ function fitSlides() {
 }
 if (document.fonts) document.fonts.ready.then(() => { if (slides.length) fitSlides(); });
 // Re-fit cards after a translation changes the text length
-if (window.MutationObserver) { let ft = 0; new MutationObserver(() => { clearTimeout(ft); ft = setTimeout(() => { if (slides.length && document.documentElement.lang !== 'en') fitSlides(); }, 400); }).observe(document.getElementById('stage'), {childList: true, characterData: true, subtree: true}); }
+let deckMO = null; if (window.MutationObserver) { let ft = 0; deckMO = new MutationObserver(() => { clearTimeout(ft); ft = setTimeout(() => { if (slides.length && document.documentElement.lang !== 'en') fitSlides(); }, 400); }); deckMO.observe(document.getElementById('stage'), {childList: true, characterData: true, subtree: true}); }
 function go(i, fromLock) {
   if (i < 0) { closeDeck(); return; }
   idx = Math.max(0, Math.min(slides.length - 1, i));
@@ -1421,8 +1421,8 @@ function go(i, fromLock) {
   if (fromLock) toast('Share this slide (or any other) to unlock your nemesis.');
 }
 document.addEventListener('keydown', e => { if ($('#deck').style.display !== 'block') return; if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft' && idx > 0) go(idx - 1); });
-let tx = null; stage.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
-stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50 && (dx < 0 || idx > 0)) go(idx + (dx < 0 ? 1 : -1)); tx = null; });
+let tx = null; const onTS = e => tx = e.touches[0].clientX, onTE = e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50 && (dx < 0 || idx > 0)) go(idx + (dx < 0 ? 1 : -1)); tx = null; };
+stage.addEventListener('touchstart', onTS, {passive: true}); stage.addEventListener('touchend', onTE);
 
 async function snap(el) {
   const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:405px;height:720px';
@@ -1604,7 +1604,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#faq')
 
 // ---------- language (Google Translate, loaded only if someone picks a language) ----------
 const LKEY = 'mlcw-lang';
-function noTranslate(root = document) { root.querySelectorAll('.slide .d, .nm > span, .runners span, .tl span, .tag, #res li b, .foot b, .by b').forEach(e => e.setAttribute('translate', 'no')); }
+let LANG = 'en';
+const curLang = () => LANG;
+function noTranslate(root = document) { root.querySelectorAll('.slide .d, .nm > span, .runners span, .tl span, .tag, #res li b, #none').forEach(e => e.setAttribute('translate', 'no')); }
 function loadGT(cb) {
   if (window.google?.translate?.TranslateElement) return cb();
   window.__gtInit = () => { new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'es,pt,fr,nl,ja,ko,zh-TW', autoDisplay: false}, 'gt'); cb(); };
@@ -1612,6 +1614,7 @@ function loadGT(cb) {
 }
 function setLang(code) {
   try { localStorage.setItem(LKEY, code); } catch (e) {}
+  LANG = code;
   if (code === 'en') { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname; location.reload(); return; }
   loadGT(() => { let n = 0; const t = setInterval(() => { const c = document.querySelector('#gt select.goog-te-combo'); if (c || ++n > 40) { clearInterval(t); if (c) { c.value = code; c.dispatchEvent(new Event('change')); document.documentElement.lang = code; } } }, 100); });
 }
@@ -1622,14 +1625,27 @@ function setLang(code) {
 fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'block') { const k = idx; render(); go(k); } } }).catch(() => {});
 const SITE = 'https://minorleaguewrapped.pages.dev/';
 const linkFor = w => SITE + '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '');
-const open = w => { W = w; idx = 0; $('#start').style.display = 'none'; $('#deck').style.display = 'block'; render(); requestAnimationFrame(fit); setTimeout(fit, 300); setTimeout(fit, 1000);
+const open = w => { W = w; idx = 0; if (curLang() !== 'en') freshDeck(); $('#start').style.display = 'none'; $('#deck').style.display = 'block'; render(); requestAnimationFrame(fit); setTimeout(fit, 300); setTimeout(fit, 1000);
   try { if (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname)) history.replaceState(null, '', '?p=' + w.id + (w.kind === 'hitter' ? '&k=h' : '')); } catch (e) {} };
-$('#link').onclick = async () => {
+const onLink = async () => {
   const url = linkFor(W), text = `${W.name}'s Minor League Career Wrapped. Find yours too:`;
   try { if (navigator.share) { await navigator.share({title: 'Minor League Career Wrapped', text, url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); toast('Link copied: ' + url.replace('https://', ''), 3500); }
   catch (e) { toast(url.replace('https://', ''), 6000); }
 };
+$('#link').onclick = onLink;
+// Google Translate stops watching the card area once it has translated it, so cards rebuilt later
+// (a new player, or coming back from search) would stay in English. Swapping in a fresh copy of the
+// card area before each build makes Google treat it as new content and translate it.
+function freshDeck() {
+  const d = $('#deck'), n = d.cloneNode(true);
+  n.querySelector('#stage').innerHTML = ''; n.querySelector('#controls').innerHTML = '';
+  d.replaceWith(n); stage = $('#stage');
+  if (deckRO) { deckRO.disconnect(); deckRO.observe($('#area')); }
+  if (deckMO) { deckMO.disconnect(); deckMO.observe(stage, {childList: true, characterData: true, subtree: true}); }
+  stage.addEventListener('touchstart', onTS, {passive: true}); stage.addEventListener('touchend', onTE);
+  $('#link').onclick = onLink;
+}
 function closeDeck() { $('#deck').style.display = 'none'; $('#start').style.display = 'grid'; try { if (/^https?:$/.test(location.protocol) && !/claude/.test(location.hostname)) history.replaceState(null, '', location.pathname); } catch (e) {} }
 { const seen = new Set(), list = Object.values(ORGS).filter(c => !c[3] && !seen.has(c[0]) && seen.add(c[0]));
   const html = list.map(c => `<b style="background:${c[1]};box-shadow:inset 0 0 0 3px ${c[2]},0 2px 6px #0004" title="${c[0]}">${c[0]}</b>`).join('');
