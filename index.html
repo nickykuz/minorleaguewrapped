@@ -52,6 +52,22 @@ button{font:inherit;cursor:pointer}
 .kind button.on{background:#E0B04B;color:#1E4D2B;opacity:1}
 .listbtn{border:0;background:none;color:#E0B04B;font-weight:800;font-size:13px;text-decoration:underline;min-height:36px;white-space:nowrap}
 .csdl{margin-top:auto;align-self:center;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;background:var(--a);color:var(--bg);position:relative;z-index:5;min-height:40px}
+.faqrow{display:flex;justify-content:center;margin-top:12px}
+.faqbtn{border:1.5px solid #E0B04B;background:transparent;color:#E0B04B;border-radius:999px;padding:8px 18px;font-weight:800;font-size:14px;min-height:40px}
+#faq{position:fixed;inset:0;z-index:30;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px}
+#faq[hidden]{display:none}
+.faqcard{width:min(420px,100%);max-height:100%;overflow:auto;background:#F4F1E8;color:#1E4D2B;border-radius:18px;padding:26px 24px 20px;box-sizing:border-box}
+.faqcard .kick{color:#B3192B}
+.faqh{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-size:30px;line-height:1;margin:4px 0 14px}
+.faqcard .q{font-weight:800;font-size:16px;margin-top:14px}
+.faqcard ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.4}
+.faqclose{margin-top:20px;width:100%;border:0;border-radius:999px;padding:12px;font-weight:800;background:#1E4D2B;color:#F4F1E8;min-height:44px}
+.lang{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:13px;opacity:.85}
+.lang select{background:#00000030;color:inherit;border:1px solid #ffffff40;border-radius:8px;padding:5px 8px;font:inherit}
+.lang select option{color:#111}
+.goog-te-banner-frame,iframe.skiptranslate,.goog-te-balloon-frame,#goog-gt-tt,.goog-te-spinner-pos{display:none!important}
+body{top:0!important}
+font[style]{background:none!important;box-shadow:none!important}
 .err{color:#ffb4a8;margin-top:10px;font-size:14px}
 /* deck */
 #deck{position:fixed;inset:0;display:none;background:#000}
@@ -142,19 +158,39 @@ svg text{font-family:Archivo,system-ui,sans-serif}
 <body>
 <section id="start">
   <div class="box">
-    <h1>Minor League Career <span>Wrapped</span></h1>
+    <h1 translate="no">Minor League Career <span>Wrapped</span></h1>
     <p>Type your name. Get every K, every hit, every big name, every bus ride, in one swipeable story.</p>
     <div class="kind" role="radiogroup" aria-label="Pitcher or hitter"><button type="button" class="on" data-k="p" role="radio" aria-checked="true">⚾ Pitcher</button><button type="button" data-k="h" role="radio" aria-checked="false">🧢 Hitter</button></div>
     <div class="combo"><input id="q" type="search" placeholder="Start typing a pitcher's name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-label="Player name">
     <ul id="res" role="listbox"></ul></div>
     <div class="wheel" aria-hidden="true"><div class="track" id="wheel"></div></div>
+    <div class="faqrow"><button type="button" id="faqbtn" class="faqbtn">❓ FAQ</button></div>
     <div id="load"><div class="bar"><i></i></div><div class="msg"></div></div>
     <div class="err" id="err"></div>
     <div class="by">Made by <b>KuzPitching</b> · <span style="white-space:nowrap"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>@kuzpitching</span> · Affiliated MiLB pitchers &amp; hitters, 2005–2026</div>
-    <div class="disc">Unofficial fan project. Not affiliated with or endorsed by MLB, MiLB or any team; team names belong to their owners. Stats come from MLB's public data and may be missing games or have errors. Affiliated minor leagues only, 2005–2026 (Mexican League not included). Anonymous visit counts via Cloudflare Web Analytics (no cookies); nothing you search is stored, and your browser only remembers which nemesis cards you've unlocked.</div>
+    <div class="disc">Unofficial fan project. Not affiliated with or endorsed by MLB, MiLB or any team; team names belong to their owners. Stats come from MLB's public data and may be missing games or have errors. Affiliated minor leagues only, 2005–2026 (Mexican League not included). Anonymous visit counts via Cloudflare Web Analytics (no cookies); nothing you search is stored, and your browser only remembers which nemesis cards you've unlocked. Choosing a language other than English uses Google Translate.</div>
+    <div class="lang"><label for="langsel">🌐</label><select id="langsel" aria-label="Language">
+      <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-TW">中文</option>
+    </select></div>
+    <div id="gt" style="display:none"></div>
   </div>
 </section>
 
+<div id="faq" role="dialog" aria-modal="true" aria-labelledby="faqh" hidden>
+  <div class="faqcard">
+    <div class="kick">FAQ</div>
+    <div class="faqh" id="faqh">Got questions?</div>
+    <div class="q">Why can't I find my name?</div>
+    <ul><li>The data covers 2005–2026. Any seasons played before that aren't included.</li><li>Search your name as it appears on MiLB.com.</li><li>Make sure you're on the right tab (Pitcher or Hitter).</li></ul>
+    <div class="q">Will you be adding pre-2005 seasons?</div>
+    <ul><li>Unfortunately, the data before 2005 isn't complete or accurate, so those seasons won't be added.</li></ul>
+    <div class="q">Does this include independent, foreign, winter and Arizona Fall League?</div>
+    <ul><li>Not at this time. It only includes affiliated minor league data from 2005–2026.</li></ul>
+    <div class="q">This is cool. Is there a Major League version?</div>
+    <ul><li>Stay tuned…</li></ul>
+    <button type="button" id="faqclose" class="faqclose">‹ Back to search</button>
+  </div>
+</div>
 <section id="deck" aria-label="Your Wrapped">
   <div class="dk">
     <button class="linkbtn" id="link" type="button">🔗 Send this Wrapped</button>
@@ -1349,7 +1385,7 @@ function render() {
   stage.insertAdjacentHTML('beforeend', `<button class="tap l" aria-label="Previous"></button><button class="tap r" aria-label="Next"></button>`);
   $('#controls').innerHTML = `<div class="ui"><button type="button" class="ghost" id="prev">‹ Back</button><button type="button" id="share">Share this slide</button><button type="button" class="ghost" id="next">Next ›</button></div>
     <div class="dl"><button type="button" id="carousel" class="carbtn">⬇ IG carousel (4:5)</button><button type="button" id="listdl" class="listbtn">⬇ ${W.kind === 'hitter' ? 'MLB hit list' : 'MLB K list'}</button></div>`;
-  fit(); fitSlides();
+  noTranslate(stage); fit(); fitSlides();
   stage.querySelectorAll('[data-csdl]').forEach(b => b.onclick = e => { e.stopPropagation(); csListImage(); });
   $('.tap.l', stage).onclick = () => { if (idx > 0) go(idx - 1); }; $('.tap.r', stage).onclick = () => go(idx + 1);
   stage.querySelectorAll('.replay').forEach(r => r.onclick = e => { e.stopPropagation(); playJourney(r.closest('.slide')); });
@@ -1371,6 +1407,8 @@ function fitSlides() {
   }
 }
 if (document.fonts) document.fonts.ready.then(() => { if (slides.length) fitSlides(); });
+// Re-fit cards after a translation changes the text length
+if (window.MutationObserver) { let ft = 0; new MutationObserver(() => { clearTimeout(ft); ft = setTimeout(() => { if (slides.length && document.documentElement.lang !== 'en') fitSlides(); }, 400); }).observe(document.getElementById('stage'), {childList: true, characterData: true, subtree: true}); }
 function go(i, fromLock) {
   if (i < 0) { closeDeck(); return; }
   idx = Math.max(0, Math.min(slides.length - 1, i));
@@ -1558,6 +1596,28 @@ async function csListImage() {
   } catch (e) { toast("Couldn't make the image here. Try again on the KuzPitching site."); }
   finally { holder.remove(); }
 }
+// ---------- FAQ ----------
+$('#faqbtn').onclick = () => { $('#faq').hidden = false; $('#faqclose').focus(); };
+$('#faqclose').onclick = () => { $('#faq').hidden = true; $('#faqbtn').focus(); };
+$('#faq').addEventListener('click', e => { if (e.target.id === 'faq') $('#faq').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#faq').hidden) $('#faq').hidden = true; });
+
+// ---------- language (Google Translate, loaded only if someone picks a language) ----------
+const LKEY = 'mlcw-lang';
+function noTranslate(root = document) { root.querySelectorAll('.slide .d, .nm > span, .runners span, .tl span, .tag, #res li b, .foot b, .by b').forEach(e => e.setAttribute('translate', 'no')); }
+function loadGT(cb) {
+  if (window.google?.translate?.TranslateElement) return cb();
+  window.__gtInit = () => { new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'es,pt,fr,nl,ja,ko,zh-TW', autoDisplay: false}, 'gt'); cb(); };
+  const sc = document.createElement('script'); sc.src = 'https://translate.google.com/translate_a/element.js?cb=__gtInit'; sc.onerror = () => toast("Couldn't load translations right now."); document.head.appendChild(sc);
+}
+function setLang(code) {
+  try { localStorage.setItem(LKEY, code); } catch (e) {}
+  if (code === 'en') { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname; location.reload(); return; }
+  loadGT(() => { let n = 0; const t = setInterval(() => { const c = document.querySelector('#gt select.goog-te-combo'); if (c || ++n > 40) { clearInterval(t); if (c) { c.value = code; c.dispatchEvent(new Event('change')); document.documentElement.lang = code; } } }, 100); });
+}
+{ let saved = 'en'; try { saved = localStorage.getItem(LKEY) || 'en'; } catch (e) {}
+  $('#langsel').value = saved; $('#langsel').onchange = e => setLang(e.target.value);
+  noTranslate(); if (saved !== 'en') setLang(saved); }
 // ---------- start screen ----------
 fetch('days-pool.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.days) { const b = {}; for (const [v, c] of j.days) { const k = Math.floor(v / 5) * 5; b[k] = (b[k] || 0) + c; } POOL.days = {n: j.n, w: 5, b: Object.entries(b).map(([k, c]) => [+k, c]).sort((x, y) => x[0] - y[0])}; if (W && $('#deck').style.display === 'block') { const k = idx; render(); go(k); } } }).catch(() => {});
 const SITE = 'https://minorleaguewrapped.pages.dev/';
@@ -1589,7 +1649,7 @@ function suggest() {
     .filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 8).map(x => x.p);
   sel = hits.length ? 0 : -1;
   const yr = y => '20' + String(y).padStart(2, '0');
-  ul.innerHTML = hits.length ? hits.map((p, i) => `<li role="option" id="opt${i}" data-i="${i}" aria-selected="${i === sel}"><b>${esc(p.name)}</b><small>${yr(p.y0)}${p.y1 !== p.y0 ? '–' + yr(p.y1) : ''} · ${p.pos ? esc(p.pos) + ' · ' : ''}${esc(p.team)}</small></li>`).join('') : `<li class="none">No affiliated MiLB ${KIND === 'p' ? 'pitchers' : 'hitters'} since 2005 with that name.</li>`;
+  ul.innerHTML = hits.length ? hits.map((p, i) => `<li role="option" id="opt${i}" data-i="${i}" aria-selected="${i === sel}"><b translate="no">${esc(p.name)}</b><small>${yr(p.y0)}${p.y1 !== p.y0 ? '–' + yr(p.y1) : ''} · ${p.pos ? esc(p.pos) + ' · ' : ''}${esc(p.team)}</small></li>`).join('') : `<li class="none">No affiliated MiLB ${KIND === 'p' ? 'pitchers' : 'hitters'} since 2005 with that name.</li>`;
   ul.classList.add('open'); $('#q').setAttribute('aria-expanded', 'true');
   ul.querySelectorAll('li[data-i]').forEach(li => li.onmousedown = e => { e.preventDefault(); pick(+li.dataset.i); });
 }
